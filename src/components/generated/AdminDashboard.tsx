@@ -1092,7 +1092,7 @@ export const AdminDashboard = () => {
             color: C.espresso,
             letterSpacing: '-0.01em'
           }}>{title}</h2>
-              <button onClick={onClose} className="p-2 rounded-full" style={{
+              <button aria-label="Close" onClick={onClose} className="p-2 rounded-full" style={{
             background: C.elevated,
             color: C.umber
           }}>
@@ -1637,7 +1637,7 @@ export const AdminDashboard = () => {
               fontFamily: SANS
             }} />
             </div>
-            <motion.button onClick={() => openModal('filters')} whileTap={{
+            <motion.button aria-label="Filter" onClick={() => openModal('filters')} whileTap={{
             scale: 0.9
           }} className="p-3 rounded-xl flex items-center justify-center" style={{
             background: filterStatus !== 'All' || filterProperty !== 'All' ? C.goldBg : C.card,
@@ -1647,7 +1647,7 @@ export const AdminDashboard = () => {
           }}>
               <Filter size={16} />
             </motion.button>
-            <motion.button onClick={() => openModal('add-tenant')} whileTap={{
+            <motion.button aria-label="Add tenant" onClick={() => openModal('add-tenant')} whileTap={{
             scale: 0.9
           }} className="p-3 rounded-xl" style={{
             background: goldGrad,
@@ -1872,7 +1872,7 @@ export const AdminDashboard = () => {
               fontFamily: SANS
             }} />
             </div>
-            <motion.button onClick={() => openModal('filters')} whileTap={{
+            <motion.button aria-label="Filter" onClick={() => openModal('filters')} whileTap={{
             scale: 0.9
           }} className="p-3 rounded-xl" style={{
             background: filterStatus !== 'All' || filterPriority !== 'All' ? C.goldBg : C.card,
@@ -2001,7 +2001,7 @@ export const AdminDashboard = () => {
               }}>{TEAM_MEMBERS.length}</span><span> total staff</span>
               </p>
             </div>
-            <motion.button onClick={() => openModal('add-team')} whileTap={{
+            <motion.button aria-label="Add team member" onClick={() => openModal('add-team')} whileTap={{
             scale: 0.9
           }} className="p-2.5 rounded-xl mt-1" style={{
             background: goldGrad,
@@ -3145,7 +3145,7 @@ export const AdminDashboard = () => {
                 fontFamily: SANS
               }}>Facilities Team</p>
                 </div>
-                <button onClick={() => {
+                <button aria-label="Message team" onClick={() => {
               setMessageText('');
               setMessageSent(false);
               const member = TEAM_MEMBERS.find(m => m.name === selectedRequest.assignedTo);
@@ -4259,7 +4259,7 @@ export const AdminDashboard = () => {
       backdropFilter: 'blur(20px)',
       borderBottom: `1px solid ${C.border}`
     }}>
-        <motion.button onClick={() => setIsMenuOpen(true)} className="p-2 -ml-1" style={{
+        <motion.button aria-label="Open menu" onClick={() => setIsMenuOpen(true)} className="p-2 -ml-1" style={{
         color: C.umber,
         transition: 'color 0.4s'
       }} whileTap={{
@@ -4289,7 +4289,7 @@ export const AdminDashboard = () => {
         }}>Super</span>
         </div>
         <div className="flex items-center gap-2">
-          <motion.button onClick={() => setIsDark(!isDark)} className="p-2 rounded-xl" style={{
+          <motion.button aria-label="Toggle dark mode" onClick={() => setIsDark(!isDark)} className="p-2 rounded-xl" style={{
           background: C.elevated,
           color: C.gold,
           border: `1px solid ${C.goldBorder}`
@@ -4298,7 +4298,7 @@ export const AdminDashboard = () => {
         }}>
             {isDark ? <Sun size={14} /> : <Moon size={14} />}
           </motion.button>
-          <motion.button onClick={() => openModal('notifications')} className="relative p-2 rounded-xl" style={{
+          <motion.button aria-label="Notifications" onClick={() => openModal('notifications')} className="relative p-2 rounded-xl" style={{
           background: C.elevated,
           color: C.umber,
           border: `1px solid ${C.border}`

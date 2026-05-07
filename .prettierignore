@@ -28,3 +28,8 @@ yarn-error.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# Generator-owned (magic-path) — preserve to keep generator re-runnable
+src/components/generated/
+src/main.tsx
+src/settings/theme.ts

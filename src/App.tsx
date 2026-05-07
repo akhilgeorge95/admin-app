@@ -1,10 +1,11 @@
 import { Container, Theme } from './settings/types';
 import { AdminDashboard } from './components/generated/AdminDashboard';
+import { ErrorBoundary } from './components/ErrorBoundary';
 // %IMPORT_STATEMENT
 
-let theme: Theme = 'dark';
+const theme: Theme = 'dark';
 // only use 'centered' container for standalone components, never for full page apps or websites.
-let container: Container = 'none';
+const container: Container = 'none';
 
 function App() {
   function setTheme(theme: Theme) {
@@ -19,12 +20,18 @@ function App() {
 
   if (container === 'centered') {
     return (
-      <div className="h-full w-full flex flex-col items-center justify-center">
-        <AdminDashboard />
-      </div>
+      <ErrorBoundary>
+        <div className="h-full w-full flex flex-col items-center justify-center">
+          <AdminDashboard />
+        </div>
+      </ErrorBoundary>
     );
   } else {
-    return <AdminDashboard />;
+    return (
+      <ErrorBoundary>
+        <AdminDashboard />
+      </ErrorBoundary>
+    );
   }
 }
 
