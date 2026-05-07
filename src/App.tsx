@@ -3,21 +3,14 @@ import { AdminDashboard } from './components/generated/AdminDashboard';
 import { ErrorBoundary } from './components/ErrorBoundary';
 // %IMPORT_STATEMENT
 
-const theme: Theme = 'dark';
-// only use 'centered' container for standalone components, never for full page apps or websites.
+// Theme + container come from the magic-path generator's settings; the
+// runtime theme class is set in src/main.tsx (pre-paint) and the toggle
+// inside AdminDashboard owns runtime changes.
+const _theme: Theme = 'dark';
 const container: Container = 'none';
+void _theme;
 
 function App() {
-  function setTheme(theme: Theme) {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }
-
-  setTheme(theme);
-
   if (container === 'centered') {
     return (
       <ErrorBoundary>
@@ -26,13 +19,12 @@ function App() {
         </div>
       </ErrorBoundary>
     );
-  } else {
-    return (
-      <ErrorBoundary>
-        <AdminDashboard />
-      </ErrorBoundary>
-    );
   }
+  return (
+    <ErrorBoundary>
+      <AdminDashboard />
+    </ErrorBoundary>
+  );
 }
 
 export default App;
