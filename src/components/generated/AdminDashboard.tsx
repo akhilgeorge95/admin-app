@@ -6,104 +6,20 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge, BottomSheet, Divider, GoldBtn } from '../ui/SharedPrimitives';
+import { useStyleHelpers } from '../../lib/styleHelpers';
+import type {
+  AdminTab,
+  AdminModal,
+  Tenant,
+  LeaseAgreement,
+  PaymentRecord,
+  TeamMember,
+  MaintenanceRequest,
+  AdminNotification,
+  KpiCard,
+} from '../../types/admin';
 
-// ─── TYPES ────────────────────────────────────────────────────────────────────
-type AdminTab = 'overview' | 'tenants' | 'maintenance' | 'team';
-type AdminModal = 'tenant-detail' | 'tenant-lease' | 'tenant-payments' | 'tenant-communication' | 'team-detail' | 'maintenance-detail' | 'notifications' | 'add-tenant' | 'add-team' | 'filters' | 'property-breakdown' | 'message-team' | 'assign-task' | 'assign-request' | 'tenant-guidelines' | null;
-interface Tenant {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  avatar: string;
-  unit: string;
-  property: string;
-  leaseStart: string;
-  leaseEnd: string;
-  monthlyRent: string;
-  status: 'Current' | 'Late' | 'Delinquent' | 'Vacating';
-  paymentHistory: number;
-  openRequests: number;
-  moveInDate: string;
-  balance: string;
-  balancePositive: boolean;
-  emergencyContact: string;
-  emergencyPhone: string;
-  notes: string;
-}
-interface LeaseAgreement {
-  id: string;
-  tenantId: string;
-  tenantName: string;
-  unit: string;
-  property: string;
-  startDate: string;
-  endDate: string;
-  monthlyRent: string;
-  securityDeposit: string;
-  status: 'Active' | 'Expiring Soon' | 'Expired' | 'Pending';
-  renewalOffered: boolean;
-}
-interface PaymentRecord {
-  id: string;
-  tenantId: string;
-  tenantName: string;
-  amount: string;
-  dueDate: string;
-  paidDate: string | null;
-  status: 'Paid' | 'Pending' | 'Overdue' | 'Partial';
-  type: 'Rent' | 'Deposit' | 'Maintenance Fee' | 'Late Fee';
-  month: string;
-}
-interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  email: string;
-  phone: string;
-  avatar: string;
-  department: string;
-  status: 'On Duty' | 'Off Duty' | 'On Leave';
-  assignedTasks: number;
-  completedTasks: number;
-  rating: number;
-  joinDate: string;
-  specialty: string;
-}
-interface MaintenanceRequest {
-  id: string;
-  title: string;
-  category: 'Electrical' | 'Plumbing' | 'General' | 'HVAC' | 'Security';
-  priority: 'High' | 'Medium' | 'Low';
-  status: 'Open' | 'In Progress' | 'Resolved' | 'Escalated';
-  tenant: string;
-  unit: string;
-  property: string;
-  assignedTo: string;
-  submittedDate: string;
-  dueDate: string;
-  description: string;
-}
-interface AdminNotification {
-  id: string;
-  title: string;
-  description: string;
-  time: string;
-  type: 'alert' | 'payment' | 'maintenance' | 'team' | 'tenant';
-  read: boolean;
-}
-interface KpiCard {
-  id: string;
-  label: string;
-  value: string;
-  sub: string;
-  trend: number;
-  trendUp: boolean;
-  icon: React.ReactNode;
-  bg: string;
-  color: string;
-  border: string;
-}
+// Domain types moved to src/types/admin.ts (action 06 sub-2 / pre-action 08).
 
 // ─── THEME PALETTES ───────────────────────────────────────────────────────────
 // Action 07: every value resolves to a CSS custom property defined in
@@ -803,12 +719,15 @@ export const AdminDashboard = () => {
   const [tenantMsgText, setTenantMsgText] = useState('');
   const [tenantMsgSent, setTenantMsgSent] = useState(false);
   const [expandedGuideline, setExpandedGuideline] = useState<string | null>('tg-1');
-  const cardStyle: React.CSSProperties = {
-    background: C.card,
-    border: `1px solid ${C.border}`,
-    boxShadow: C.cardShadow,
-    transition: 'background 0.4s, border-color 0.4s, box-shadow 0.4s'
-  };
+  const {
+    cardStyle,
+    tenantStatusStyle,
+    leaseStatusStyle,
+    paymentStatusStyle,
+    teamStatusStyle,
+    priorityStyle,
+    requestStatusStyle,
+  } = useStyleHelpers();
   const openModal = useCallback((modal: AdminModal | string | null) => {
     setIsMenuOpen(false);
     setActiveModal(modal as AdminModal);
@@ -821,128 +740,9 @@ export const AdminDashboard = () => {
     setRequestAssigned(false);
     setAssignedTechName('');
   }, []);
-  const tenantStatusStyle = (status: Tenant['status']) => {
-    if (status === 'Current') return {
-      bg: C.emeraldBg,
-      color: C.emeraldText,
-      border: C.emeraldBorder
-    };
-    if (status === 'Late') return {
-      bg: C.amberBg,
-      color: C.amberText,
-      border: C.amberBorder
-    };
-    if (status === 'Vacating') return {
-      bg: C.skyBg,
-      color: C.skyText,
-      border: C.skyBorder
-    };
-    return {
-      bg: C.roseBg,
-      color: C.roseText,
-      border: C.roseBorder
-    };
-  };
-  const leaseStatusStyle = (status: LeaseAgreement['status']) => {
-    if (status === 'Active') return {
-      bg: C.emeraldBg,
-      color: C.emeraldText,
-      border: C.emeraldBorder
-    };
-    if (status === 'Expiring Soon') return {
-      bg: C.amberBg,
-      color: C.amberText,
-      border: C.amberBorder
-    };
-    if (status === 'Expired') return {
-      bg: C.roseBg,
-      color: C.roseText,
-      border: C.roseBorder
-    };
-    return {
-      bg: C.skyBg,
-      color: C.skyText,
-      border: C.skyBorder
-    };
-  };
-  const paymentStatusStyle = (status: PaymentRecord['status']) => {
-    if (status === 'Paid') return {
-      bg: C.emeraldBg,
-      color: C.emeraldText,
-      border: C.emeraldBorder
-    };
-    if (status === 'Pending') return {
-      bg: C.amberBg,
-      color: C.amberText,
-      border: C.amberBorder
-    };
-    if (status === 'Overdue') return {
-      bg: C.roseBg,
-      color: C.roseText,
-      border: C.roseBorder
-    };
-    return {
-      bg: C.skyBg,
-      color: C.skyText,
-      border: C.skyBorder
-    };
-  };
-  const teamStatusStyle = (status: TeamMember['status']) => {
-    if (status === 'On Duty') return {
-      bg: C.emeraldBg,
-      color: C.emeraldText,
-      border: C.emeraldBorder
-    };
-    if (status === 'Off Duty') return {
-      bg: C.amberBg,
-      color: C.amberText,
-      border: C.amberBorder
-    };
-    return {
-      bg: C.skyBg,
-      color: C.skyText,
-      border: C.skyBorder
-    };
-  };
-  const priorityStyle = (priority: MaintenanceRequest['priority']) => {
-    if (priority === 'High') return {
-      bg: C.roseBg,
-      color: C.roseText,
-      border: C.roseBorder
-    };
-    if (priority === 'Medium') return {
-      bg: C.amberBg,
-      color: C.amberText,
-      border: C.amberBorder
-    };
-    return {
-      bg: C.skyBg,
-      color: C.skyText,
-      border: C.skyBorder
-    };
-  };
-  const requestStatusStyle = (status: MaintenanceRequest['status']) => {
-    if (status === 'Resolved') return {
-      bg: C.emeraldBg,
-      color: C.emeraldText,
-      border: C.emeraldBorder
-    };
-    if (status === 'In Progress') return {
-      bg: C.skyBg,
-      color: C.skyText,
-      border: C.skyBorder
-    };
-    if (status === 'Escalated') return {
-      bg: C.roseBg,
-      color: C.roseText,
-      border: C.roseBorder
-    };
-    return {
-      bg: C.amberBg,
-      color: C.amberText,
-      border: C.amberBorder
-    };
-  };
+  // tenantStatusStyle / leaseStatusStyle / paymentStatusStyle /
+  // teamStatusStyle / priorityStyle / requestStatusStyle moved to
+  // src/lib/styleHelpers.ts (action 06 sub-2). Imported via useStyleHelpers().
   const categoryIcon = (cat: MaintenanceRequest['category']) => {
     if (cat === 'Electrical') return <Zap size={15} />;
     if (cat === 'Plumbing') return <Droplets size={15} />;
