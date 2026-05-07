@@ -1,0 +1,68 @@
+[
+  {
+    "id": "pay-1",
+    "tenantId": "ten-1",
+    "tenantName": "Sarah Jenkins",
+    "amount": "AED 4,200",
+    "dueDate": "Nov 1, 2023",
+    "paidDate": "Oct 30, 2023",
+    "status": "Paid",
+    "type": "Rent",
+    "month": "Nov 2023"
+  },
+  {
+    "id": "pay-2",
+    "tenantId": "ten-2",
+    "tenantName": "Mark Liu",
+    "amount": "AED 6,800",
+    "dueDate": "Nov 1, 2023",
+    "paidDate": null,
+    "status": "Overdue",
+    "type": "Rent",
+    "month": "Nov 2023"
+  },
+  {
+    "id": "pay-3",
+    "tenantId": "ten-3",
+    "tenantName": "Ana Reyes",
+    "amount": "AED 9,500",
+    "dueDate": "Nov 1, 2023",
+    "paidDate": "Nov 1, 2023",
+    "status": "Paid",
+    "type": "Rent",
+    "month": "Nov 2023"
+  },
+  {
+    "id": "pay-4",
+    "tenantId": "ten-4",
+    "tenantName": "Tom Bradley",
+    "amount": "AED 3,600",
+    "dueDate": "Nov 1, 2023",
+    "paidDate": null,
+    "status": "Pending",
+    "type": "Rent",
+    "month": "Nov 2023"
+  },
+  {
+    "id": "pay-5",
+    "tenantId": "ten-6",
+    "tenantName": "Raj Kapoor",
+    "amount": "AED 10,400",
+    "dueDate": "Oct 1, 2023",
+    "paidDate": null,
+    "status": "Overdue",
+    "type": "Rent",
+    "month": "Oct–Nov 2023"
+  },
+  {
+    "id": "pay-6",
+    "tenantId": "ten-2",
+    "tenantName": "Mark Liu",
+    "amount": "AED 340",
+    "dueDate": "Nov 5, 2023",
+    "paidDate": null,
+    "status": "Overdue",
+    "type": "Late Fee",
+    "month": "Nov 2023"
+  }
+]

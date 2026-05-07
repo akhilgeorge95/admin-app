@@ -1,0 +1,72 @@
+[
+  {
+    "id": "maint-1",
+    "title": "HVAC Unit Failure",
+    "category": "HVAC",
+    "priority": "High",
+    "status": "Escalated",
+    "tenant": "Sarah Jenkins",
+    "unit": "Unit 402",
+    "property": "Skyline Heights",
+    "assignedTo": "Diego Reyes",
+    "submittedDate": "Oct 24, 2023",
+    "dueDate": "Oct 25, 2023",
+    "description": "Central AC has stopped working entirely. Tenant reports the unit makes a loud noise before shutting off."
+  },
+  {
+    "id": "maint-2",
+    "title": "Burst Pipe – Bathroom",
+    "category": "Plumbing",
+    "priority": "High",
+    "status": "In Progress",
+    "tenant": "Mark Liu",
+    "unit": "Suite 18B",
+    "property": "Marble Crest",
+    "assignedTo": "Luca Ferrari",
+    "submittedDate": "Oct 23, 2023",
+    "dueDate": "Oct 24, 2023",
+    "description": "Water leak under the bathroom sink. Mold visible on cabinet floor."
+  },
+  {
+    "id": "maint-3",
+    "title": "Lobby Light Fixtures",
+    "category": "Electrical",
+    "priority": "Medium",
+    "status": "Open",
+    "tenant": "Building Admin",
+    "unit": "Common Area",
+    "property": "Meridian Tower",
+    "assignedTo": "Unassigned",
+    "submittedDate": "Oct 22, 2023",
+    "dueDate": "Oct 28, 2023",
+    "description": "Two lobby ceiling light fixtures have gone out. Requires bulb replacement and wiring check."
+  },
+  {
+    "id": "maint-4",
+    "title": "WiFi Router Replacement",
+    "category": "General",
+    "priority": "Low",
+    "status": "Open",
+    "tenant": "Tom Bradley",
+    "unit": "Unit 6A",
+    "property": "Meridian Tower",
+    "assignedTo": "Unassigned",
+    "submittedDate": "Oct 21, 2023",
+    "dueDate": "Nov 2, 2023",
+    "description": "In-unit WiFi router provided by management has stopped connecting since last firmware update."
+  },
+  {
+    "id": "maint-5",
+    "title": "Gate Access Card Issue",
+    "category": "Security",
+    "priority": "Medium",
+    "status": "Resolved",
+    "tenant": "Ana Reyes",
+    "unit": "Villa 3",
+    "property": "Azure Palms",
+    "assignedTo": "Kwame Asante",
+    "submittedDate": "Oct 19, 2023",
+    "dueDate": "Oct 21, 2023",
+    "description": "Tenant unable to access parking gate. Card reader not responding."
+  }
+]

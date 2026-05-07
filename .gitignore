@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# mock-server composes db.json from seeds on every start
+mock-server/db.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
