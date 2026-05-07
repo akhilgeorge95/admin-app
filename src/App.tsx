@@ -1,7 +1,10 @@
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Container, Theme } from './settings/types';
 import { AdminDashboard } from './components/generated/AdminDashboard';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { AuthProvider } from './contexts/AuthProvider';
+import { ProtectedRoute } from './components/layout/ProtectedRoute';
+import { LoginScreen } from './components/screens/LoginScreen';
 // %IMPORT_STATEMENT
 
 // Theme + container come from the magic-path generator's settings; the
@@ -12,7 +15,7 @@ const container: Container = 'none';
 void _theme;
 
 function App() {
-  const tree =
+  const dashboard =
     container === 'centered' ? (
       <div className="h-full w-full flex flex-col items-center justify-center">
         <AdminDashboard />
@@ -23,7 +26,16 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <BrowserRouter>{tree}</BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginScreen />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="*" element={dashboard} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
     </ErrorBoundary>
   );
 }

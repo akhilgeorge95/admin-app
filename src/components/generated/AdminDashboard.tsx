@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppContext, type AppContextValue } from '../../contexts/AppContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { Building2, Users, Wrench, ChevronRight, Bell, Search, TrendingUp, AlertCircle, CheckCircle2, Clock, User, Phone, Mail, MapPin, Star, Shield, Filter, Plus, X, Home, BarChart3, Settings, LogOut, Activity, Calendar, CreditCard, Menu, Eye, MessageSquare, FileText, Moon, Sun, Zap, Droplets, Camera, Edit2, Ban, RefreshCw, ArrowUpRight, ArrowDownRight, Hash, UserCheck, FileSignature, Info, Send, ChevronDown, BookOpen, AlertTriangle, ReceiptText, Handshake, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge, BottomSheet, Divider, GoldBtn } from '../ui/SharedPrimitives';
-import { useStyleHelpers } from '../../lib/styleHelpers';
+// useStyleHelpers no longer imported here — see comment near old destructure.
 import { TenantLeaseModal } from '../modals/TenantLeaseModal';
 import { TenantGuidelinesModal } from '../modals/TenantGuidelinesModal';
 import { NotificationsModal } from '../modals/NotificationsModal';
@@ -138,15 +139,13 @@ export const AdminDashboard = () => {
   // Form state for message-team / assign-task / assign-request / tenant-comm /
   // tenant-guidelines moved into the respective modal components in action 06
   // sub-3 / sub-5; this layout no longer owns it.
-  const {
-    cardStyle,
-    tenantStatusStyle,
-    leaseStatusStyle,
-    paymentStatusStyle,
-    teamStatusStyle,
-    priorityStyle,
-    requestStatusStyle,
-  } = useStyleHelpers();
+  // useStyleHelpers() previously destructured here, but the layout now
+  // consumes none of its outputs (every helper consumer lives in an
+  // extracted modal/screen that calls useStyleHelpers itself, inside the
+  // AppContext.Provider tree). The dead destructure also triggered the
+  // provider-not-found throw in tests because useStyleHelpers calls
+  // useAppContext, and the layout's own provider only wraps its return —
+  // not its body. Removed in action 10.
   const openModal = useCallback((modal: AdminModal | string | null) => {
     setIsMenuOpen(false);
     setActiveModal(modal as AdminModal);
@@ -157,6 +156,12 @@ export const AdminDashboard = () => {
     setSelectedTeamMember(null);
     setSelectedRequest(null);
   }, []);
+  const { logout } = useAuth();
+  const handleSignOut = useCallback(() => {
+    setIsMenuOpen(false);
+    logout();
+    navigate('/login', { replace: true });
+  }, [logout, navigate]);
   // tenantStatusStyle / leaseStatusStyle / paymentStatusStyle /
   // teamStatusStyle / priorityStyle / requestStatusStyle moved to
   // src/lib/styleHelpers.ts (action 06 sub-2). Imported via useStyleHelpers().
@@ -336,7 +341,7 @@ export const AdminDashboard = () => {
                 }}>admin@skylineheights.com</p>
                   </div>
                 </div>
-                <button className="w-full flex items-center gap-3 p-3.5 rounded-xl" style={{
+                <button onClick={handleSignOut} className="w-full flex items-center gap-3 p-3.5 rounded-xl" style={{
               color: C.roseText
             }}>
                   <LogOut size={15} />
