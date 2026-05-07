@@ -34,6 +34,7 @@ import type {
   MaintenanceRequest,
 } from '../../types/admin';
 import { ADMIN_NOTIFICATIONS } from '../../data/notifications';
+import { DEFAULT_ADMIN } from '../../data/user';
 
 // Domain types moved to src/types/admin.ts (action 06 sub-2 / pre-action 08).
 // Mock data + animation variants moved to src/data/ + src/lib/animations.ts
@@ -211,7 +212,7 @@ export const AdminDashboard = () => {
       isDark,
       setIsDark,
       C,
-      displayName: 'Sarah Jenkins',
+      displayName: DEFAULT_ADMIN.name,
       openModal,
       closeModal,
     }),
