@@ -3,8 +3,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SERIF, SANS, NUM } from '../../lib/tokens';
 import { BottomSheet, Divider } from '../ui/SharedPrimitives';
-import { PROPERTY_BREAKDOWN } from '../../data/property';
-import { TENANTS } from '../../data/tenants';
+import { useProperty } from '../../api/property';
+import { useTenants } from '../../api/tenants';
 import { fadeUp } from '../../lib/animations';
 
 interface PropertyBreakdownModalProps {
@@ -14,6 +14,8 @@ interface PropertyBreakdownModalProps {
 export const PropertyBreakdownModal = ({ open }: PropertyBreakdownModalProps) => {
   const { C, isDark, closeModal } = useAppContext();
   const { cardStyle } = useStyleHelpers();
+  const { data: PROPERTY_BREAKDOWN = [] } = useProperty();
+  const { data: TENANTS = [] } = useTenants();
   return (
     <BottomSheet open={open} onClose={closeModal} title="Portfolio Breakdown">
       <div className="p-5 space-y-4">

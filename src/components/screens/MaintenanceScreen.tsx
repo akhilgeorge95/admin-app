@@ -5,9 +5,8 @@ import { useStyleHelpers } from '../../lib/styleHelpers';
 import { categoryIcon } from '../../lib/categoryIcon';
 import { SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
-import { MAINTENANCE_REQUESTS } from '../../data/maintenance';
+import { useMaintenance, type MaintenanceRequest } from '../../api/maintenance';
 import { fadeIn, scaleIn, slideInLeft } from '../../lib/animations';
-import type { MaintenanceRequest } from '../../types/admin';
 
 interface MaintenanceScreenProps {
   searchQuery: string;
@@ -30,6 +29,7 @@ export const MaintenanceScreen = ({
 }: MaintenanceScreenProps) => {
   const { C, openModal } = useAppContext();
   const { cardStyle, priorityStyle, requestStatusStyle } = useStyleHelpers();
+  const { data: MAINTENANCE_REQUESTS = [], isLoading, error } = useMaintenance();
   const filtered = MAINTENANCE_REQUESTS.filter(r => {
     const statusMatch =
       maintenanceStatusFilter !== 'All'
@@ -86,6 +86,18 @@ export const MaintenanceScreen = ({
       filter: 'Resolved',
     },
   ];
+  if (isLoading)
+    return (
+      <div className="px-5 pt-10 text-sm" style={{ color: C.sienna, fontFamily: SANS }}>
+        Loading maintenance requests…
+      </div>
+    );
+  if (error)
+    return (
+      <div className="px-5 pt-10 text-sm" style={{ color: C.roseText, fontFamily: SANS }}>
+        Could not load requests.
+      </div>
+    );
   return (
     <motion.div
       key="maintenance"

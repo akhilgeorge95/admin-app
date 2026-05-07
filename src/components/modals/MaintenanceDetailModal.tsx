@@ -14,7 +14,7 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SERIF, SANS } from '../../lib/tokens';
 import { Badge, BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
-import { TEAM_MEMBERS } from '../../data/team';
+import { useTeam } from '../../api/team';
 import type { MaintenanceRequest, TeamMember } from '../../types/admin';
 
 interface MaintenanceDetailModalProps {
@@ -30,6 +30,7 @@ export const MaintenanceDetailModal = ({
 }: MaintenanceDetailModalProps) => {
   const { C, openModal } = useAppContext();
   const { cardStyle, priorityStyle, requestStatusStyle } = useStyleHelpers();
+  const { data: TEAM_MEMBERS = [] } = useTeam();
   if (!request) return null;
   const ps = priorityStyle(request.priority);
   const rs = requestStatusStyle(request.status);

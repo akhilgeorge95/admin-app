@@ -3,8 +3,7 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SANS } from '../../lib/tokens';
 import { BottomSheet } from '../ui/SharedPrimitives';
-import { ADMIN_NOTIFICATIONS } from '../../data/notifications';
-import type { AdminNotification } from '../../types/admin';
+import { useNotifications, type AdminNotification } from '../../api/notifications';
 
 interface NotificationsModalProps {
   open: boolean;
@@ -13,6 +12,7 @@ interface NotificationsModalProps {
 export const NotificationsModal = ({ open }: NotificationsModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle } = useStyleHelpers();
+  const { data: ADMIN_NOTIFICATIONS = [] } = useNotifications();
   const notifColors: Record<
     AdminNotification['type'],
     { color: string; bg: string; icon: React.ReactNode }

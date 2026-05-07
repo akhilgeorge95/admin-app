@@ -6,7 +6,7 @@ import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS } from '../../lib/tokens';
 import { categoryIcon } from '../../lib/categoryIcon';
 import { Badge, BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
-import { TEAM_MEMBERS } from '../../data/team';
+import { useTeam } from '../../api/team';
 import type { MaintenanceRequest } from '../../types/admin';
 
 interface AssignRequestModalProps {
@@ -17,6 +17,7 @@ interface AssignRequestModalProps {
 export const AssignRequestModal = ({ open, request }: AssignRequestModalProps) => {
   const { C, openModal } = useAppContext();
   const { cardStyle, priorityStyle, teamStatusStyle } = useStyleHelpers();
+  const { data: TEAM_MEMBERS = [] } = useTeam();
   const [assignedTechName, setAssignedTechName] = useState('');
   const [requestAssigned, setRequestAssigned] = useState(false);
 

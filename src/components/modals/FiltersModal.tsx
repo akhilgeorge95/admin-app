@@ -1,7 +1,7 @@
 import { useAppContext } from '../../contexts/AppContext';
 import { goldGrad, SANS } from '../../lib/tokens';
 import { BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
-import { TENANTS } from '../../data/tenants';
+import { useTenants } from '../../api/tenants';
 import type { AdminTab } from '../../types/admin';
 
 interface FiltersModalProps {
@@ -26,6 +26,7 @@ export const FiltersModal = ({
   setFilterProperty,
 }: FiltersModalProps) => {
   const { C, closeModal } = useAppContext();
+  const { data: TENANTS = [] } = useTenants();
   return (
     <BottomSheet open={open} onClose={closeModal} title="Filter & Sort">
       <div className="p-5 space-y-5">

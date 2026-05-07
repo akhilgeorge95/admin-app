@@ -4,7 +4,7 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge, BottomSheet, Divider } from '../ui/SharedPrimitives';
-import { PAYMENT_RECORDS } from '../../data/payments';
+import { usePayments } from '../../api/payments';
 import { fadeUp } from '../../lib/animations';
 
 interface TenantPaymentsModalProps {
@@ -14,6 +14,7 @@ interface TenantPaymentsModalProps {
 export const TenantPaymentsModal = ({ open }: TenantPaymentsModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle, paymentStatusStyle } = useStyleHelpers();
+  const { data: PAYMENT_RECORDS = [] } = usePayments();
   const totalOverdue = PAYMENT_RECORDS.filter(p => p.status === 'Overdue').reduce(
     acc => acc + 1,
     0

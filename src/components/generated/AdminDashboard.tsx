@@ -34,13 +34,12 @@ import type {
   TeamMember,
   MaintenanceRequest,
 } from '../../types/admin';
-import { ADMIN_NOTIFICATIONS } from '../../data/notifications';
+import { useNotifications } from '../../api/notifications';
 import { DEFAULT_ADMIN } from '../../data/user';
 
-// Domain types moved to src/types/admin.ts (action 06 sub-2 / pre-action 08).
-// Mock data + animation variants moved to src/data/ + src/lib/animations.ts
-// during action 08. The monolith retains only ADMIN_NOTIFICATIONS for the
-// header's unread-count badge.
+// Domain types live in src/types/admin.ts. Mock data + animation variants
+// moved to src/data/ + src/lib/animations.ts (action 08). All domain data
+// now flows through src/api/<resource>.ts hooks (action 11 sub-2).
 
 // ─── THEME PALETTES ───────────────────────────────────────────────────────────
 // Action 07: every value resolves to a CSS custom property defined in
@@ -135,7 +134,8 @@ export const AdminDashboard = () => {
   const [filterProperty, setFilterProperty] = useState<string>('All');
   const [activeDept, setActiveDept] = useState('All');
   const [maintenanceStatusFilter, setMaintenanceStatusFilter] = useState<string>('All');
-  const unreadCount = ADMIN_NOTIFICATIONS.filter(n => !n.read).length;
+  const { data: notifications = [] } = useNotifications();
+  const unreadCount = notifications.filter(n => !n.read).length;
   // Form state for message-team / assign-task / assign-request / tenant-comm /
   // tenant-guidelines moved into the respective modal components in action 06
   // sub-3 / sub-5; this layout no longer owns it.

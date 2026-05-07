@@ -4,7 +4,7 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge, BottomSheet, Divider } from '../ui/SharedPrimitives';
-import { LEASE_AGREEMENTS } from '../../data/leases';
+import { useLeases } from '../../api/leases';
 import { fadeUp } from '../../lib/animations';
 
 interface TenantLeaseModalProps {
@@ -14,6 +14,7 @@ interface TenantLeaseModalProps {
 export const TenantLeaseModal = ({ open }: TenantLeaseModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle, leaseStatusStyle } = useStyleHelpers();
+  const { data: LEASE_AGREEMENTS = [] } = useLeases();
   return (
     <BottomSheet open={open} onClose={closeModal} title="Lease Agreements">
       <div className="p-5 space-y-4">

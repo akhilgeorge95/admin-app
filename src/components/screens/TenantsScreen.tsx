@@ -4,9 +4,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
-import { TENANTS } from '../../data/tenants';
+import { useTenants, type Tenant } from '../../api/tenants';
 import { fadeIn, fadeUp, scaleIn } from '../../lib/animations';
-import type { Tenant } from '../../types/admin';
 
 interface TenantsScreenProps {
   searchQuery: string;
@@ -27,6 +26,7 @@ export const TenantsScreen = ({
 }: TenantsScreenProps) => {
   const { C, openModal } = useAppContext();
   const { cardStyle, tenantStatusStyle } = useStyleHelpers();
+  const { data: TENANTS = [], isLoading, error } = useTenants();
   const filtered = TENANTS.filter(
     t =>
       (filterStatus === 'All' || t.status === filterStatus) &&
@@ -62,6 +62,18 @@ export const TenantsScreen = ({
       border: C.roseBorder,
     },
   ];
+  if (isLoading)
+    return (
+      <div className="px-5 pt-10 text-sm" style={{ color: C.sienna, fontFamily: SANS }}>
+        Loading tenants…
+      </div>
+    );
+  if (error)
+    return (
+      <div className="px-5 pt-10 text-sm" style={{ color: C.roseText, fontFamily: SANS }}>
+        Could not load tenants.
+      </div>
+    );
   return (
     <motion.div
       key="tenants"

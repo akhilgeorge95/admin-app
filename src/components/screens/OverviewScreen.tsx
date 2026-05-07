@@ -23,10 +23,10 @@ import { categoryIcon } from '../../lib/categoryIcon';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
 import { cn } from '../../lib/utils';
-import { MAINTENANCE_REQUESTS } from '../../data/maintenance';
-import { TENANTS } from '../../data/tenants';
+import { useMaintenance, type MaintenanceRequest } from '../../api/maintenance';
+import { useTenants } from '../../api/tenants';
 import { fadeIn, fadeUp, scaleIn } from '../../lib/animations';
-import type { AdminTab, KpiCard, MaintenanceRequest } from '../../types/admin';
+import type { AdminTab, KpiCard } from '../../types/admin';
 
 interface OverviewScreenProps {
   setActiveTab: (tab: AdminTab) => void;
@@ -41,6 +41,9 @@ export const OverviewScreen = ({
 }: OverviewScreenProps) => {
   const { C, isDark, openModal } = useAppContext();
   const { cardStyle, priorityStyle, requestStatusStyle } = useStyleHelpers();
+  const { data: TENANTS = [], isLoading: tenantsLoading } = useTenants();
+  const { data: MAINTENANCE_REQUESTS = [], isLoading: maintLoading } = useMaintenance();
+  const isLoading = tenantsLoading || maintLoading;
   const KPI_CARDS: KpiCard[] = [
     {
       id: 'kpi-1',
@@ -133,6 +136,12 @@ export const OverviewScreen = ({
       bg: C.violetBg,
     },
   ];
+  if (isLoading)
+    return (
+      <div className="px-5 pt-10 text-sm" style={{ color: C.sienna, fontFamily: SANS }}>
+        Loading overview…
+      </div>
+    );
   return (
     <motion.div
       key="overview"

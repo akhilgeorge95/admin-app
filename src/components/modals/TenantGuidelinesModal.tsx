@@ -5,7 +5,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SERIF, SANS } from '../../lib/tokens';
 import { BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
-import { TENANT_GUIDELINES } from '../../data/guidelines';
+import { useGuidelines } from '../../api/guidelines';
+import { getGuidelineIcon } from '../iconMaps/guidelineIcons';
 
 interface TenantGuidelinesModalProps {
   open: boolean;
@@ -14,6 +15,7 @@ interface TenantGuidelinesModalProps {
 export const TenantGuidelinesModal = ({ open }: TenantGuidelinesModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle } = useStyleHelpers();
+  const { data: TENANT_GUIDELINES = [] } = useGuidelines();
   const [expandedGuideline, setExpandedGuideline] = useState<string | null>('tg-1');
   return (
     <BottomSheet open={open} onClose={closeModal} title="Tenant Guidelines">
@@ -67,7 +69,7 @@ export const TenantGuidelinesModal = ({ open }: TenantGuidelinesModalProps) => {
               >
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-xl" style={{ background: C.goldBg, color: C.gold }}>
-                    {section.icon}
+                    {getGuidelineIcon(section.iconKey)}
                   </div>
                   <p
                     className="text-sm font-semibold"

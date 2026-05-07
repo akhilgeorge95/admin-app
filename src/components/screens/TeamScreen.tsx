@@ -4,9 +4,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
-import { TEAM_MEMBERS } from '../../data/team';
+import { useTeam, type TeamMember } from '../../api/team';
 import { fadeIn, fadeUp } from '../../lib/animations';
-import type { TeamMember } from '../../types/admin';
 
 interface TeamScreenProps {
   searchQuery: string;
@@ -27,6 +26,7 @@ export const TeamScreen = ({
 }: TeamScreenProps) => {
   const { C, openModal } = useAppContext();
   const { cardStyle, teamStatusStyle } = useStyleHelpers();
+  const { data: TEAM_MEMBERS = [], isLoading, error } = useTeam();
   const filtered = TEAM_MEMBERS.filter(
     m =>
       (activeDept === 'All' || m.department === activeDept) &&
@@ -34,6 +34,18 @@ export const TeamScreen = ({
         m.role.toLowerCase().includes(searchQuery.toLowerCase()))
   );
   const onDuty = TEAM_MEMBERS.filter(m => m.status === 'On Duty').length;
+  if (isLoading)
+    return (
+      <div className="px-5 pt-10 text-sm" style={{ color: C.sienna, fontFamily: SANS }}>
+        Loading team…
+      </div>
+    );
+  if (error)
+    return (
+      <div className="px-5 pt-10 text-sm" style={{ color: C.roseText, fontFamily: SANS }}>
+        Could not load team.
+      </div>
+    );
   return (
     <motion.div
       key="team"
