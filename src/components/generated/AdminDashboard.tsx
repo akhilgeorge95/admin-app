@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Building2, Users, Wrench, ChevronRight, Bell, Search, TrendingUp, AlertCircle, CheckCircle2, Clock, User, Phone, Mail, MapPin, Star, Shield, Filter, Plus, X, Home, BarChart3, Settings, LogOut, Activity, Calendar, CreditCard, Menu, Eye, MessageSquare, FileText, Moon, Sun, Zap, Droplets, Package, Camera, Edit2, Ban, RefreshCw, ArrowUpRight, ArrowDownRight, Hash, Key, UserCheck, DollarSign, FileSignature, Gavel, Info, Send, ChevronDown, BookOpen, AlertTriangle, ReceiptText, Handshake, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
+import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
+import { Badge, Divider, GoldBtn } from '../ui/SharedPrimitives';
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 type AdminTab = 'overview' | 'tenants' | 'maintenance' | 'team';
@@ -178,10 +180,7 @@ const DARK = {
   headerBg: 'rgba(26,14,9,0.97)',
   overlayBg: 'rgba(0,0,0,0.72)'
 };
-const goldGrad = 'linear-gradient(135deg, #B46428 0%, #D4842E 50%, #9A4E1A 100%)';
-const SERIF = "'Cinzel', 'Cormorant Garamond', Georgia, serif";
-const SANS = "'Josefin Sans', 'DM Sans', system-ui, sans-serif";
-const NUM = "'Josefin Sans', 'Jost', system-ui, sans-serif";
+// Typography tokens + goldGrad imported from src/lib/tokens.ts (action 03)
 
 // ─── MOCK DATA ────────────────────────────────────────────────────────────────
 const TENANTS: Tenant[] = [{
@@ -1013,49 +1012,9 @@ export const AdminDashboard = () => {
   }];
 
   // ─── SHARED SUB-COMPONENTS ────────────────────────────────────────────────
-  const Divider = () => <div className="h-px w-full" style={{
-    background: C.border,
-    transition: 'background 0.4s'
-  }} />;
-  const Badge = ({
-    children,
-    bg,
-    color,
-    border
-  }: {
-    children: React.ReactNode;
-    bg: string;
-    color: string;
-    border: string;
-  }) => <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide border" style={{
-    background: bg,
-    color,
-    borderColor: border,
-    fontFamily: SANS
-  }}>
-      {children}
-    </span>;
-  const GoldBtn = ({
-    children,
-    onClick,
-    className,
-    style,
-    disabled
-  }: {
-    children: React.ReactNode;
-    onClick?: () => void;
-    className?: string;
-    style?: React.CSSProperties;
-    disabled?: boolean;
-  }) => <button onClick={onClick} disabled={disabled} className={cn('px-5 py-3 rounded-xl text-sm font-semibold tracking-wide transition-all active:scale-[0.97]', className)} style={{
-    background: goldGrad,
-    color: '#FAF7F2',
-    fontFamily: SANS,
-    letterSpacing: '0.03em',
-    ...style
-  }}>
-      {children}
-    </button>;
+  // Divider, Badge, GoldBtn moved to src/components/ui/SharedPrimitives.tsx
+  // (action 03). BottomSheet stays inline until action 05 introduces the
+  // AppContext that lets it read C + isDark without prop-drilling.
   const BottomSheet = ({
     open,
     onClose,
@@ -2420,7 +2379,7 @@ export const AdminDashboard = () => {
             </div>)}
         </div>
 
-        <Divider />
+        <Divider color={C.border} />
 
         {/* Lease List */}
         <div className="space-y-3">
@@ -2578,7 +2537,7 @@ export const AdminDashboard = () => {
               </div>
             </div>}
 
-          <Divider />
+          <Divider color={C.border} />
 
           {/* Payment Records */}
           <div className="space-y-3">
@@ -3565,7 +3524,7 @@ export const AdminDashboard = () => {
           }}>{s.label}</p>
             </div>)}
         </div>
-        <Divider />
+        <Divider color={C.border} />
         <div className="space-y-3">
           {PROPERTY_BREAKDOWN.map((prop, i) => {
           const occupancyPct = Math.round(prop.occupied / prop.units * 100);
@@ -3628,7 +3587,7 @@ export const AdminDashboard = () => {
           fontFamily: SANS
         }}>Upload photo</p>
         </div>
-        <Divider />
+        <Divider color={C.border} />
         {[{
         id: 'at-1',
         label: 'Full Name',
@@ -3715,7 +3674,7 @@ export const AdminDashboard = () => {
           fontFamily: SANS
         }}>Upload photo</p>
         </div>
-        <Divider />
+        <Divider color={C.border} />
         {[{
         id: 'atm-1',
         label: 'Full Name',
