@@ -17,7 +17,7 @@ interface AssignRequestModalProps {
 export const AssignRequestModal = ({ open, request }: AssignRequestModalProps) => {
   const { C, openModal } = useAppContext();
   const { cardStyle, priorityStyle, teamStatusStyle } = useStyleHelpers();
-  const { data: TEAM_MEMBERS = [] } = useTeam();
+  const { data: TEAM_MEMBERS = [] } = useTeam({ enabled: open });
   const [assignedTechName, setAssignedTechName] = useState('');
   const [requestAssigned, setRequestAssigned] = useState(false);
 

@@ -30,7 +30,7 @@ export const MaintenanceDetailModal = ({
 }: MaintenanceDetailModalProps) => {
   const { C, openModal } = useAppContext();
   const { cardStyle, priorityStyle, requestStatusStyle } = useStyleHelpers();
-  const { data: TEAM_MEMBERS = [] } = useTeam();
+  const { data: TEAM_MEMBERS = [] } = useTeam({ enabled: open });
   if (!request) return null;
   const ps = priorityStyle(request.priority);
   const rs = requestStatusStyle(request.status);

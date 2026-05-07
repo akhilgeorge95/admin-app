@@ -28,9 +28,10 @@ export type Tenant = z.infer<typeof TenantSchema>;
 
 export const tenantsKeys = { all: ['tenants'] as const };
 
-export function useTenants() {
+export function useTenants(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: tenantsKeys.all,
     queryFn: ({ signal }) => request('/tenants', { schema: TenantsSchema, signal }),
+    enabled: options.enabled ?? true,
   });
 }

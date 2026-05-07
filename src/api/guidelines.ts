@@ -17,9 +17,10 @@ export type Guideline = z.infer<typeof GuidelineSchema>;
 
 export const guidelinesKeys = { all: ['guidelines'] as const };
 
-export function useGuidelines() {
+export function useGuidelines(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: guidelinesKeys.all,
     queryFn: ({ signal }) => request('/guidelines', { schema: GuidelinesSchema, signal }),
+    enabled: options.enabled ?? true,
   });
 }

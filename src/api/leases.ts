@@ -20,9 +20,10 @@ export type LeaseAgreement = z.infer<typeof LeaseAgreementSchema>;
 
 export const leasesKeys = { all: ['leases'] as const };
 
-export function useLeases() {
+export function useLeases(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: leasesKeys.all,
     queryFn: ({ signal }) => request('/leases', { schema: LeasesSchema, signal }),
+    enabled: options.enabled ?? true,
   });
 }

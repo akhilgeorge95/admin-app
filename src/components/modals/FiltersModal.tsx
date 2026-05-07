@@ -26,7 +26,7 @@ export const FiltersModal = ({
   setFilterProperty,
 }: FiltersModalProps) => {
   const { C, closeModal } = useAppContext();
-  const { data: TENANTS = [] } = useTenants();
+  const { data: TENANTS = [] } = useTenants({ enabled: open });
   return (
     <BottomSheet open={open} onClose={closeModal} title="Filter & Sort">
       <div className="p-5 space-y-5">

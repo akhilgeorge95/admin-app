@@ -15,9 +15,10 @@ export type PropertyBreakdownItem = z.infer<typeof PropertyBreakdownItemSchema>;
 
 export const propertyKeys = { all: ['property'] as const };
 
-export function useProperty() {
+export function useProperty(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: propertyKeys.all,
     queryFn: ({ signal }) => request('/property', { schema: PropertyBreakdownSchema, signal }),
+    enabled: options.enabled ?? true,
   });
 }

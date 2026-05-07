@@ -14,7 +14,7 @@ interface TenantPaymentsModalProps {
 export const TenantPaymentsModal = ({ open }: TenantPaymentsModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle, paymentStatusStyle } = useStyleHelpers();
-  const { data: PAYMENT_RECORDS = [] } = usePayments();
+  const { data: PAYMENT_RECORDS = [] } = usePayments({ enabled: open });
   const totalOverdue = PAYMENT_RECORDS.filter(p => p.status === 'Overdue').reduce(
     acc => acc + 1,
     0

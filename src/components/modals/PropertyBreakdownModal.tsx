@@ -14,8 +14,8 @@ interface PropertyBreakdownModalProps {
 export const PropertyBreakdownModal = ({ open }: PropertyBreakdownModalProps) => {
   const { C, isDark, closeModal } = useAppContext();
   const { cardStyle } = useStyleHelpers();
-  const { data: PROPERTY_BREAKDOWN = [] } = useProperty();
-  const { data: TENANTS = [] } = useTenants();
+  const { data: PROPERTY_BREAKDOWN = [] } = useProperty({ enabled: open });
+  const { data: TENANTS = [] } = useTenants({ enabled: open });
   return (
     <BottomSheet open={open} onClose={closeModal} title="Portfolio Breakdown">
       <div className="p-5 space-y-4">

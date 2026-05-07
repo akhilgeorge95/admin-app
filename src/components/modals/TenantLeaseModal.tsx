@@ -14,7 +14,7 @@ interface TenantLeaseModalProps {
 export const TenantLeaseModal = ({ open }: TenantLeaseModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle, leaseStatusStyle } = useStyleHelpers();
-  const { data: LEASE_AGREEMENTS = [] } = useLeases();
+  const { data: LEASE_AGREEMENTS = [] } = useLeases({ enabled: open });
   return (
     <BottomSheet open={open} onClose={closeModal} title="Lease Agreements">
       <div className="p-5 space-y-4">

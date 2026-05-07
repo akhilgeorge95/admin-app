@@ -18,9 +18,10 @@ export type PaymentRecord = z.infer<typeof PaymentRecordSchema>;
 
 export const paymentsKeys = { all: ['payments'] as const };
 
-export function usePayments() {
+export function usePayments(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: paymentsKeys.all,
     queryFn: ({ signal }) => request('/payments', { schema: PaymentsSchema, signal }),
+    enabled: options.enabled ?? true,
   });
 }

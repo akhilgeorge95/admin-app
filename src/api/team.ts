@@ -22,9 +22,10 @@ export type TeamMember = z.infer<typeof TeamMemberSchema>;
 
 export const teamKeys = { all: ['team'] as const };
 
-export function useTeam() {
+export function useTeam(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: teamKeys.all,
     queryFn: ({ signal }) => request('/team', { schema: TeamSchema, signal }),
+    enabled: options.enabled ?? true,
   });
 }

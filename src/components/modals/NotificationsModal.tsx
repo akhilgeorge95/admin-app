@@ -12,7 +12,7 @@ interface NotificationsModalProps {
 export const NotificationsModal = ({ open }: NotificationsModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle } = useStyleHelpers();
-  const { data: ADMIN_NOTIFICATIONS = [] } = useNotifications();
+  const { data: ADMIN_NOTIFICATIONS = [] } = useNotifications({ enabled: open });
   const notifColors: Record<
     AdminNotification['type'],
     { color: string; bg: string; icon: React.ReactNode }

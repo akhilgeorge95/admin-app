@@ -15,9 +15,10 @@ export type AdminNotification = z.infer<typeof AdminNotificationSchema>;
 
 export const notificationsKeys = { all: ['notifications'] as const };
 
-export function useNotifications() {
+export function useNotifications(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: notificationsKeys.all,
     queryFn: ({ signal }) => request('/notifications', { schema: NotificationsSchema, signal }),
+    enabled: options.enabled ?? true,
   });
 }

@@ -15,7 +15,7 @@ interface TenantGuidelinesModalProps {
 export const TenantGuidelinesModal = ({ open }: TenantGuidelinesModalProps) => {
   const { C, closeModal } = useAppContext();
   const { cardStyle } = useStyleHelpers();
-  const { data: TENANT_GUIDELINES = [] } = useGuidelines();
+  const { data: TENANT_GUIDELINES = [] } = useGuidelines({ enabled: open });
   const [expandedGuideline, setExpandedGuideline] = useState<string | null>('tg-1');
   return (
     <BottomSheet open={open} onClose={closeModal} title="Tenant Guidelines">
