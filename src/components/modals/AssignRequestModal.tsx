@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, CheckCircle2, Droplets, RefreshCw, Shield, Wrench, Zap } from 'lucide-react';
+import { Calendar, CheckCircle2 } from 'lucide-react';
 import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS } from '../../lib/tokens';
+import { categoryIcon } from '../../lib/categoryIcon';
 import { Badge, BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
 import { TEAM_MEMBERS } from '../generated/AdminDashboard';
 import type { MaintenanceRequest } from '../../types/admin';
@@ -12,14 +13,6 @@ interface AssignRequestModalProps {
   open: boolean;
   request: MaintenanceRequest | null;
 }
-
-const categoryIcon = (cat: MaintenanceRequest['category']) => {
-  if (cat === 'Electrical') return <Zap size={15} />;
-  if (cat === 'Plumbing') return <Droplets size={15} />;
-  if (cat === 'HVAC') return <RefreshCw size={15} />;
-  if (cat === 'Security') return <Shield size={15} />;
-  return <Wrench size={15} />;
-};
 
 export const AssignRequestModal = ({ open, request }: AssignRequestModalProps) => {
   const { C, openModal } = useAppContext();
