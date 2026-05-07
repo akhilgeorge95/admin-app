@@ -5,7 +5,8 @@ import { useStyleHelpers } from '../../lib/styleHelpers';
 import { categoryIcon } from '../../lib/categoryIcon';
 import { SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
-import { MAINTENANCE_REQUESTS, fadeIn, scaleIn, slideInLeft } from '../generated/AdminDashboard';
+import { MAINTENANCE_REQUESTS } from '../../data/maintenance';
+import { fadeIn, scaleIn, slideInLeft } from '../../lib/animations';
 import type { MaintenanceRequest } from '../../types/admin';
 
 interface MaintenanceScreenProps {

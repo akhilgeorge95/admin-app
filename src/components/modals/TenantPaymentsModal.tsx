@@ -4,7 +4,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge, BottomSheet, Divider } from '../ui/SharedPrimitives';
-import { PAYMENT_RECORDS, fadeUp } from '../generated/AdminDashboard';
+import { PAYMENT_RECORDS } from '../../data/payments';
+import { fadeUp } from '../../lib/animations';
 
 interface TenantPaymentsModalProps {
   open: boolean;

@@ -3,7 +3,9 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SERIF, SANS, NUM } from '../../lib/tokens';
 import { BottomSheet, Divider } from '../ui/SharedPrimitives';
-import { PROPERTY_BREAKDOWN, TENANTS, fadeUp } from '../generated/AdminDashboard';
+import { PROPERTY_BREAKDOWN } from '../../data/property';
+import { TENANTS } from '../../data/tenants';
+import { fadeUp } from '../../lib/animations';
 
 interface PropertyBreakdownModalProps {
   open: boolean;

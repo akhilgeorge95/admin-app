@@ -5,7 +5,7 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SERIF, SANS } from '../../lib/tokens';
 import { BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
-import { TENANT_GUIDELINES } from '../generated/AdminDashboard';
+import { TENANT_GUIDELINES } from '../../data/guidelines';
 
 interface TenantGuidelinesModalProps {
   open: boolean;

@@ -23,13 +23,9 @@ import { categoryIcon } from '../../lib/categoryIcon';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
 import { cn } from '../../lib/utils';
-import {
-  MAINTENANCE_REQUESTS,
-  TENANTS,
-  fadeIn,
-  fadeUp,
-  scaleIn,
-} from '../generated/AdminDashboard';
+import { MAINTENANCE_REQUESTS } from '../../data/maintenance';
+import { TENANTS } from '../../data/tenants';
+import { fadeIn, fadeUp, scaleIn } from '../../lib/animations';
 import type { AdminTab, KpiCard, MaintenanceRequest } from '../../types/admin';
 
 interface OverviewScreenProps {

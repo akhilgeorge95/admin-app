@@ -4,7 +4,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
-import { TENANTS, fadeIn, fadeUp, scaleIn } from '../generated/AdminDashboard';
+import { TENANTS } from '../../data/tenants';
+import { fadeIn, fadeUp, scaleIn } from '../../lib/animations';
 import type { Tenant } from '../../types/admin';
 
 interface TenantsScreenProps {

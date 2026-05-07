@@ -1,7 +1,7 @@
 import { useAppContext } from '../../contexts/AppContext';
 import { goldGrad, SANS } from '../../lib/tokens';
 import { BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
-import { TENANTS } from '../generated/AdminDashboard';
+import { TENANTS } from '../../data/tenants';
 import type { AdminTab } from '../../types/admin';
 
 interface FiltersModalProps {

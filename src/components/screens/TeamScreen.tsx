@@ -4,7 +4,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge } from '../ui/SharedPrimitives';
-import { TEAM_MEMBERS, fadeIn, fadeUp } from '../generated/AdminDashboard';
+import { TEAM_MEMBERS } from '../../data/team';
+import { fadeIn, fadeUp } from '../../lib/animations';
 import type { TeamMember } from '../../types/admin';
 
 interface TeamScreenProps {

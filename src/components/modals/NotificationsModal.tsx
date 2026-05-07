@@ -3,7 +3,7 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { SANS } from '../../lib/tokens';
 import { BottomSheet } from '../ui/SharedPrimitives';
-import { ADMIN_NOTIFICATIONS } from '../generated/AdminDashboard';
+import { ADMIN_NOTIFICATIONS } from '../../data/notifications';
 import type { AdminNotification } from '../../types/admin';
 
 interface NotificationsModalProps {

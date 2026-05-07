@@ -4,7 +4,8 @@ import { useAppContext } from '../../contexts/AppContext';
 import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge, BottomSheet, Divider } from '../ui/SharedPrimitives';
-import { LEASE_AGREEMENTS, fadeUp } from '../generated/AdminDashboard';
+import { LEASE_AGREEMENTS } from '../../data/leases';
+import { fadeUp } from '../../lib/animations';
 
 interface TenantLeaseModalProps {
   open: boolean;

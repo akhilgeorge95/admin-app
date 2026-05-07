@@ -6,7 +6,7 @@ import { useStyleHelpers } from '../../lib/styleHelpers';
 import { goldGrad, SERIF, SANS } from '../../lib/tokens';
 import { categoryIcon } from '../../lib/categoryIcon';
 import { Badge, BottomSheet, GoldBtn } from '../ui/SharedPrimitives';
-import { TEAM_MEMBERS } from '../generated/AdminDashboard';
+import { TEAM_MEMBERS } from '../../data/team';
 import type { MaintenanceRequest } from '../../types/admin';
 
 interface AssignRequestModalProps {
