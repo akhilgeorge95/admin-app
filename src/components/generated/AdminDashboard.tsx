@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppContext, type AppContextValue } from '../../contexts/AppContext';
 import { Building2, Users, Wrench, ChevronRight, Bell, Search, TrendingUp, AlertCircle, CheckCircle2, Clock, User, Phone, Mail, MapPin, Star, Shield, Filter, Plus, X, Home, BarChart3, Settings, LogOut, Activity, Calendar, CreditCard, Menu, Eye, MessageSquare, FileText, Moon, Sun, Zap, Droplets, Package, Camera, Edit2, Ban, RefreshCw, ArrowUpRight, ArrowDownRight, Hash, Key, UserCheck, DollarSign, FileSignature, Gavel, Info, Send, ChevronDown, BookOpen, AlertTriangle, ReceiptText, Handshake, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -1057,44 +1057,58 @@ export const AdminDashboard = () => {
 
       {/* Main Content */}
       <main className="flex-1 overflow-y-auto">
-        <AnimatePresence mode="wait">
-          {activeTab === 'overview' && (
-            <OverviewScreen
-              setActiveTab={setActiveTab}
-              setFilterStatus={setFilterStatus}
-              setSelectedRequest={setSelectedRequest}
+        <AnimatePresence mode="wait" initial={false}>
+          <Routes location={location} key={location.pathname}>
+            <Route
+              index
+              element={
+                <OverviewScreen
+                  setActiveTab={setActiveTab}
+                  setFilterStatus={setFilterStatus}
+                  setSelectedRequest={setSelectedRequest}
+                />
+              }
             />
-          )}
-          {activeTab === 'tenants' && (
-            <TenantsScreen
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              filterStatus={filterStatus}
-              filterProperty={filterProperty}
-              setFilterProperty={setFilterProperty}
-              setSelectedTenant={setSelectedTenant}
+            <Route
+              path="tenants"
+              element={
+                <TenantsScreen
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  filterStatus={filterStatus}
+                  filterProperty={filterProperty}
+                  setFilterProperty={setFilterProperty}
+                  setSelectedTenant={setSelectedTenant}
+                />
+              }
             />
-          )}
-          {activeTab === 'maintenance' && (
-            <MaintenanceScreen
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              filterStatus={filterStatus}
-              filterPriority={filterPriority}
-              maintenanceStatusFilter={maintenanceStatusFilter}
-              setMaintenanceStatusFilter={setMaintenanceStatusFilter}
-              setSelectedRequest={setSelectedRequest}
+            <Route
+              path="maintenance"
+              element={
+                <MaintenanceScreen
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  filterStatus={filterStatus}
+                  filterPriority={filterPriority}
+                  maintenanceStatusFilter={maintenanceStatusFilter}
+                  setMaintenanceStatusFilter={setMaintenanceStatusFilter}
+                  setSelectedRequest={setSelectedRequest}
+                />
+              }
             />
-          )}
-          {activeTab === 'team' && (
-            <TeamScreen
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              activeDept={activeDept}
-              setActiveDept={setActiveDept}
-              setSelectedTeamMember={setSelectedTeamMember}
+            <Route
+              path="team"
+              element={
+                <TeamScreen
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  activeDept={activeDept}
+                  setActiveDept={setActiveDept}
+                  setSelectedTeamMember={setSelectedTeamMember}
+                />
+              }
             />
-          )}
+          </Routes>
         </AnimatePresence>
       </main>
 
