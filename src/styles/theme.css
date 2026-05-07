@@ -1,0 +1,85 @@
+/*
+ * Action 07 — magicpath-react-fixer
+ * The LIGHT and DARK JS palettes in AdminDashboard now resolve every
+ * value to one of these CSS custom properties. Toggling the .dark class
+ * on <html> (wired in main.tsx + AdminDashboard) flips the palette via
+ * pure CSS — no React re-render required.
+ */
+
+:root {
+  --c-bg: #faf7f4;
+  --c-card: #ffffff;
+  --c-elevated: #f5edd8;
+  --c-border: rgba(180, 100, 40, 0.3);
+  --c-border-light: rgba(180, 100, 40, 0.18);
+  --c-gold: #b46428;
+  --c-gold-light: #d4842e;
+  --c-gold-bg: rgba(180, 100, 40, 0.1);
+  --c-gold-border: rgba(180, 100, 40, 0.3);
+  --c-sienna: #8b6914;
+  --c-umber: #2c1810;
+  --c-espresso: #1a0e09;
+  --c-white: #ffffff;
+  --c-rose-text: #9b4f4f;
+  --c-rose-bg: #fdf0ef;
+  --c-rose-border: #eecaca;
+  --c-sky-text: #3a6b8a;
+  --c-sky-bg: #eff6fb;
+  --c-sky-border: #c2dae8;
+  --c-violet-text: #6b4f8a;
+  --c-violet-bg: #f4f0fb;
+  --c-violet-border: #d4c5e8;
+  --c-emerald-text: #2d6b57;
+  --c-emerald-bg: #eef8f4;
+  --c-emerald-border: #b8dece;
+  --c-amber-text: #8b6914;
+  --c-amber-bg: #faf7f4;
+  --c-amber-border: rgba(180, 100, 40, 0.3);
+  --c-orange-text: #b46428;
+  --c-orange-bg: #faf0e8;
+  --c-orange-border: rgba(180, 100, 40, 0.28);
+  --c-hero-grad: linear-gradient(145deg, #f5edd8 0%, #faf0e0 55%, #f0e4ca 100%);
+  --c-card-shadow: 0 2px 16px rgba(44, 24, 16, 0.1), 0 1px 3px rgba(44, 24, 16, 0.06);
+  --c-nav-bg: #2c1810;
+  --c-header-bg: rgba(255, 255, 255, 0.97);
+  --c-overlay-bg: rgba(26, 14, 9, 0.55);
+}
+
+.dark {
+  --c-bg: #1a0e09;
+  --c-card: #2c1810;
+  --c-elevated: #3a1e0c;
+  --c-border: rgba(180, 100, 40, 0.35);
+  --c-border-light: rgba(180, 100, 40, 0.2);
+  --c-gold: #d4842e;
+  --c-gold-light: #e8a050;
+  --c-gold-bg: rgba(180, 100, 40, 0.14);
+  --c-gold-border: rgba(180, 100, 40, 0.38);
+  --c-sienna: #8b6914;
+  --c-umber: #d4842e;
+  --c-espresso: #ffffff;
+  --c-white: #2c1810;
+  --c-rose-text: #e07878;
+  --c-rose-bg: #3d1a1a;
+  --c-rose-border: #6b2e2e;
+  --c-sky-text: #6aaed4;
+  --c-sky-bg: #12253a;
+  --c-sky-border: #264860;
+  --c-violet-text: #a888d4;
+  --c-violet-bg: #221430;
+  --c-violet-border: #3e2458;
+  --c-emerald-text: #5ab892;
+  --c-emerald-bg: #0e2820;
+  --c-emerald-border: #1e5038;
+  --c-amber-text: #d4842e;
+  --c-amber-bg: #2c1810;
+  --c-amber-border: rgba(180, 100, 40, 0.4);
+  --c-orange-text: #d4842e;
+  --c-orange-bg: #2c1810;
+  --c-orange-border: rgba(180, 100, 40, 0.35);
+  --c-hero-grad: linear-gradient(145deg, #2c1810 0%, #3a1e0c 55%, #2c1810 100%);
+  --c-card-shadow: 0 2px 16px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --c-nav-bg: #1a0e09;
+  --c-header-bg: rgba(26, 14, 9, 0.97);
+  --c-overlay-bg: rgba(0, 0, 0, 0.72);
+}

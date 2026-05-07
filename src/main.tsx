@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { MotionGlobalConfig } from 'framer-motion';
 import { createRoot } from 'react-dom/client';
 import './index.css';
+import './styles/theme.css';
 import App from './App.tsx';
 
 // Skip animations for editable mode or when explicitly requested
