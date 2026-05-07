@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Building2, Users, Wrench, ChevronRight, Bell, Search, TrendingUp, AlertCircle, CheckCircle2, Clock, User, Phone, Mail, MapPin, Star, Shield, Filter, Plus, X, Home, BarChart3, Settings, LogOut, Activity, Calendar, CreditCard, Menu, Eye, MessageSquare, FileText, Moon, Sun, Zap, Droplets, Package, Camera, Edit2, Ban, RefreshCw, ArrowUpRight, ArrowDownRight, Hash, Key, UserCheck, DollarSign, FileSignature, Gavel, Info, Send, ChevronDown, BookOpen, AlertTriangle, ReceiptText, Handshake, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
@@ -793,7 +794,24 @@ export const AdminDashboard = () => {
     }
   }, [isDark]);
   const C = isDark ? DARK : LIGHT;
-  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  // Tab state is derived from the URL so refresh / bookmark / browser-back
+  // work. setActiveTab(tab) becomes navigate('/' + tab). Real <Routes>
+  // splitting waits until action 06 extracts the per-section render funcs.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activeTab: AdminTab = useMemo(() => {
+    const p = location.pathname;
+    if (p.startsWith('/tenants')) return 'tenants';
+    if (p.startsWith('/maintenance')) return 'maintenance';
+    if (p.startsWith('/team')) return 'team';
+    return 'overview';
+  }, [location.pathname]);
+  const setActiveTab = useCallback(
+    (tab: AdminTab) => {
+      navigate(tab === 'overview' ? '/' : `/${tab}`);
+    },
+    [navigate]
+  );
   const [activeModal, setActiveModal] = useState<AdminModal>(null);
   const [selectedTenant, setSelectedTenant] = useState<Tenant | null>(null);
   const [selectedTeamMember, setSelectedTeamMember] = useState<TeamMember | null>(null);

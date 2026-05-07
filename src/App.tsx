@@ -1,3 +1,4 @@
+import { BrowserRouter } from 'react-router-dom';
 import { Container, Theme } from './settings/types';
 import { AdminDashboard } from './components/generated/AdminDashboard';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -11,18 +12,18 @@ const container: Container = 'none';
 void _theme;
 
 function App() {
-  if (container === 'centered') {
-    return (
-      <ErrorBoundary>
-        <div className="h-full w-full flex flex-col items-center justify-center">
-          <AdminDashboard />
-        </div>
-      </ErrorBoundary>
+  const tree =
+    container === 'centered' ? (
+      <div className="h-full w-full flex flex-col items-center justify-center">
+        <AdminDashboard />
+      </div>
+    ) : (
+      <AdminDashboard />
     );
-  }
+
   return (
     <ErrorBoundary>
-      <AdminDashboard />
+      <BrowserRouter>{tree}</BrowserRouter>
     </ErrorBoundary>
   );
 }
