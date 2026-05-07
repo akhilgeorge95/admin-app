@@ -5,7 +5,7 @@ import { Building2, Users, Wrench, ChevronRight, Bell, Search, TrendingUp, Alert
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
-import { Badge, Divider, GoldBtn } from '../ui/SharedPrimitives';
+import { Badge, BottomSheet, Divider, GoldBtn } from '../ui/SharedPrimitives';
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 type AdminTab = 'overview' | 'tenants' | 'maintenance' | 'team';
@@ -996,71 +996,8 @@ export const AdminDashboard = () => {
     border: C.amberBorder
   }];
 
-  // ─── SHARED SUB-COMPONENTS ────────────────────────────────────────────────
-  // Divider, Badge, GoldBtn moved to src/components/ui/SharedPrimitives.tsx
-  // (action 03). BottomSheet stays inline until action 05 introduces the
-  // AppContext that lets it read C + isDark without prop-drilling.
-  const BottomSheet = ({
-    open,
-    onClose,
-    title,
-    children
-  }: {
-    open: boolean;
-    onClose: () => void;
-    title: string;
-    children: React.ReactNode;
-  }) => <AnimatePresence>
-      {open && <div className="fixed inset-0 z-50 flex items-end justify-center max-w-md mx-auto">
-          <motion.div initial={{
-        opacity: 0
-      }} animate={{
-        opacity: 1
-      }} exit={{
-        opacity: 0
-      }} onClick={onClose} className="absolute inset-0 backdrop-blur-sm" style={{
-        background: C.overlayBg
-      }} />
-          <motion.div initial={{
-        y: '100%'
-      }} animate={{
-        y: 0
-      }} exit={{
-        y: '100%'
-      }} transition={{
-        type: 'spring',
-        damping: 32,
-        stiffness: 300
-      }} className="relative w-full rounded-t-3xl max-h-[92vh] flex flex-col overflow-hidden" style={{
-        background: C.bg,
-        borderTop: `1px solid ${C.border}`,
-        boxShadow: isDark ? '0 -8px 40px rgba(0,0,0,0.5)' : '0 -8px 40px rgba(44,36,32,0.12)',
-        transition: 'background 0.4s'
-      }}>
-            <div className="flex justify-center pt-3 pb-1 flex-shrink-0">
-              <div className="w-10 h-1 rounded-full" style={{
-            background: C.border
-          }} />
-            </div>
-            <div className="flex items-center justify-between px-6 pt-3 pb-4 flex-shrink-0" style={{
-          borderBottom: `1px solid ${C.borderLight}`
-        }}>
-              <h2 className="text-lg font-semibold" style={{
-            fontFamily: SERIF,
-            color: C.espresso,
-            letterSpacing: '-0.01em'
-          }}>{title}</h2>
-              <button aria-label="Close" onClick={onClose} className="p-2 rounded-full" style={{
-            background: C.elevated,
-            color: C.umber
-          }}>
-                <X size={16} />
-              </button>
-            </div>
-            <div className="overflow-y-auto flex-1">{children}</div>
-          </motion.div>
-        </div>}
-    </AnimatePresence>;
+  // BottomSheet moved to src/components/ui/SharedPrimitives.tsx (action 06
+  // sub-1). It now reads C + isDark from AppContext.
 
   // ─── OVERVIEW TAB ─────────────────────────────────────────────────────────
   const renderOverview = () => {
