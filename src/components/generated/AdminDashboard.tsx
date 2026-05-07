@@ -7,6 +7,11 @@ import { cn } from '../../lib/utils';
 import { goldGrad, SERIF, SANS, NUM } from '../../lib/tokens';
 import { Badge, BottomSheet, Divider, GoldBtn } from '../ui/SharedPrimitives';
 import { useStyleHelpers } from '../../lib/styleHelpers';
+import { TenantLeaseModal } from '../modals/TenantLeaseModal';
+import { TenantGuidelinesModal } from '../modals/TenantGuidelinesModal';
+import { NotificationsModal } from '../modals/NotificationsModal';
+import { FiltersModal } from '../modals/FiltersModal';
+import { PropertyBreakdownModal } from '../modals/PropertyBreakdownModal';
 import type {
   AdminTab,
   AdminModal,
@@ -67,7 +72,7 @@ const DARK = LIGHT;
 // Typography tokens + goldGrad imported from src/lib/tokens.ts (action 03)
 
 // ─── MOCK DATA ────────────────────────────────────────────────────────────────
-const TENANTS: Tenant[] = [{
+export const TENANTS: Tenant[] = [{
   id: 'ten-1',
   name: 'Sarah Jenkins',
   email: 's.jenkins@email.com',
@@ -188,7 +193,7 @@ const TENANTS: Tenant[] = [{
   emergencyPhone: '+1 (310) 555-0788',
   notes: 'Two months overdue. Formal notice issued. Legal review pending.'
 }];
-const LEASE_AGREEMENTS: LeaseAgreement[] = [{
+export const LEASE_AGREEMENTS: LeaseAgreement[] = [{
   id: 'lease-1',
   tenantId: 'ten-1',
   tenantName: 'Sarah Jenkins',
@@ -249,7 +254,7 @@ const LEASE_AGREEMENTS: LeaseAgreement[] = [{
   status: 'Expiring Soon',
   renewalOffered: false
 }];
-const PAYMENT_RECORDS: PaymentRecord[] = [{
+export const PAYMENT_RECORDS: PaymentRecord[] = [{
   id: 'pay-1',
   tenantId: 'ten-1',
   tenantName: 'Sarah Jenkins',
@@ -310,7 +315,7 @@ const PAYMENT_RECORDS: PaymentRecord[] = [{
   type: 'Late Fee',
   month: 'Nov 2023'
 }];
-const TEAM_MEMBERS: TeamMember[] = [{
+export const TEAM_MEMBERS: TeamMember[] = [{
   id: 'team-1',
   name: 'Diego Reyes',
   role: 'Head of Maintenance',
@@ -395,7 +400,7 @@ const TEAM_MEMBERS: TeamMember[] = [{
   joinDate: 'Mar 2023',
   specialty: 'Billing & Invoicing'
 }];
-const MAINTENANCE_REQUESTS: MaintenanceRequest[] = [{
+export const MAINTENANCE_REQUESTS: MaintenanceRequest[] = [{
   id: 'maint-1',
   title: 'HVAC Unit Failure',
   category: 'HVAC',
@@ -461,7 +466,7 @@ const MAINTENANCE_REQUESTS: MaintenanceRequest[] = [{
   dueDate: 'Oct 21, 2023',
   description: 'Tenant unable to access parking gate. Card reader not responding.'
 }];
-const ADMIN_NOTIFICATIONS: AdminNotification[] = [{
+export const ADMIN_NOTIFICATIONS: AdminNotification[] = [{
   id: 'an-1',
   title: 'Escalated: HVAC Failure',
   description: 'Unit 402 HVAC request is past due. Tenant satisfaction at risk.',
@@ -497,7 +502,7 @@ const ADMIN_NOTIFICATIONS: AdminNotification[] = [{
   type: 'tenant',
   read: true
 }];
-const TENANT_GUIDELINES = [{
+export const TENANT_GUIDELINES = [{
   id: 'tg-1',
   icon: <Key size={15} />,
   title: 'Access & Security',
@@ -554,7 +559,7 @@ const TENANT_GUIDELINES = [{
     text: 'Common areas must be kept clean and respectful.'
   }]
 }];
-const PROPERTY_BREAKDOWN = [{
+export const PROPERTY_BREAKDOWN = [{
   id: 'pb-1',
   name: 'Skyline Heights',
   units: 48,
@@ -585,7 +590,7 @@ const PROPERTY_BREAKDOWN = [{
 }];
 
 // ─── ANIMATION VARIANTS ───────────────────────────────────────────────────────
-const fadeUp = {
+export const fadeUp = {
   hidden: {
     opacity: 0,
     y: 16
@@ -607,7 +612,7 @@ const fadeUp = {
     }
   }
 };
-const fadeIn = {
+export const fadeIn = {
   hidden: {
     opacity: 0,
     y: 10
@@ -628,7 +633,7 @@ const fadeIn = {
     }
   }
 };
-const scaleIn = {
+export const scaleIn = {
   hidden: {
     opacity: 0,
     scale: 0.92
@@ -643,7 +648,7 @@ const scaleIn = {
     }
   })
 };
-const slideInLeft = {
+export const slideInLeft = {
   hidden: {
     opacity: 0,
     x: -18
@@ -2058,139 +2063,6 @@ export const AdminDashboard = () => {
       </BottomSheet>;
   };
 
-  // ─── MODAL: TENANT LEASE AGREEMENTS ──────────────────────────────────────
-  const renderTenantLease = () => <BottomSheet open={activeModal === 'tenant-lease'} onClose={closeModal} title="Lease Agreements">
-      <div className="p-5 space-y-4">
-        {/* Summary Stats */}
-        <div className="grid grid-cols-3 gap-2.5">
-          {[{
-          id: 'ls-1',
-          label: 'Active',
-          value: `${LEASE_AGREEMENTS.filter(l => l.status === 'Active').length}`,
-          color: C.emeraldText,
-          bg: C.emeraldBg,
-          border: C.emeraldBorder
-        }, {
-          id: 'ls-2',
-          label: 'Expiring',
-          value: `${LEASE_AGREEMENTS.filter(l => l.status === 'Expiring Soon').length}`,
-          color: C.amberText,
-          bg: C.amberBg,
-          border: C.amberBorder
-        }, {
-          id: 'ls-3',
-          label: 'Expired',
-          value: `${LEASE_AGREEMENTS.filter(l => l.status === 'Expired').length}`,
-          color: C.roseText,
-          bg: C.roseBg,
-          border: C.roseBorder
-        }].map(s => <div key={s.id} className="rounded-2xl p-3 text-center border" style={{
-          background: s.bg,
-          borderColor: s.border,
-          transition: 'background 0.4s'
-        }}>
-              <p className="text-2xl font-bold" style={{
-            fontFamily: NUM,
-            color: s.color
-          }}>{s.value}</p>
-              <p className="text-[10px] font-semibold mt-0.5" style={{
-            color: s.color,
-            fontFamily: SANS,
-            opacity: 0.8
-          }}>{s.label}</p>
-            </div>)}
-        </div>
-
-        <Divider color={C.border} />
-
-        {/* Lease List */}
-        <div className="space-y-3">
-          {LEASE_AGREEMENTS.map((lease, i) => {
-          const ls = leaseStatusStyle(lease.status);
-          return <motion.div key={lease.id} custom={i} variants={fadeUp} initial="hidden" animate="visible" className="rounded-2xl p-4" style={cardStyle}>
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div>
-                    <p className="text-sm font-semibold" style={{
-                  color: C.espresso,
-                  fontFamily: SERIF,
-                  transition: 'color 0.4s'
-                }}>{lease.tenantName}</p>
-                    <p className="text-[11px]" style={{
-                  color: C.sienna,
-                  fontFamily: SANS
-                }}>
-                      <span>{lease.unit}</span><span> · </span><span>{lease.property}</span>
-                    </p>
-                  </div>
-                  <Badge bg={ls.bg} color={ls.color} border={ls.border}>{lease.status}</Badge>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs" style={{
-              borderTop: `1px solid ${C.borderLight}`,
-              paddingTop: 10
-            }}>
-                  <div>
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em]" style={{
-                  color: C.sienna,
-                  fontFamily: SANS
-                }}>Period</p>
-                    <p className="font-medium mt-0.5" style={{
-                  color: C.umber,
-                  fontFamily: SANS,
-                  transition: 'color 0.4s'
-                }}>{lease.startDate} – {lease.endDate}</p>
-                  </div>
-                  <div>
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em]" style={{
-                  color: C.sienna,
-                  fontFamily: SANS
-                }}>Monthly Rent</p>
-                    <p className="font-bold mt-0.5" style={{
-                  color: C.gold,
-                  fontFamily: NUM
-                }}>{lease.monthlyRent}</p>
-                  </div>
-                  <div>
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em]" style={{
-                  color: C.sienna,
-                  fontFamily: SANS
-                }}>Security Deposit</p>
-                    <p className="font-medium mt-0.5" style={{
-                  color: C.umber,
-                  fontFamily: SANS,
-                  transition: 'color 0.4s'
-                }}>{lease.securityDeposit}</p>
-                  </div>
-                  <div>
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em]" style={{
-                  color: C.sienna,
-                  fontFamily: SANS
-                }}>Renewal</p>
-                    <p className="font-medium mt-0.5" style={{
-                  color: lease.renewalOffered ? C.emeraldText : C.sienna,
-                  fontFamily: SANS
-                }}>{lease.renewalOffered ? 'Offered ✓' : 'Not offered'}</p>
-                  </div>
-                </div>
-                {lease.status === 'Expiring Soon' && <button className="w-full mt-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5" style={{
-              background: goldGrad,
-              color: '#FAF7F2',
-              fontFamily: SANS
-            }}>
-                    <Handshake size={13} /><span>Send Renewal Offer</span>
-                  </button>}
-                {lease.status === 'Expired' && <button className="w-full mt-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5" style={{
-              background: C.roseBg,
-              color: C.roseText,
-              border: `1px solid ${C.roseBorder}`,
-              fontFamily: SANS
-            }}>
-                    <AlertTriangle size={13} /><span>Review & Take Action</span>
-                  </button>}
-              </motion.div>;
-        })}
-        </div>
-      </div>
-    </BottomSheet>;
 
   // ─── MODAL: TENANT PAYMENTS ───────────────────────────────────────────────
   const renderTenantPayments = () => {
@@ -2440,107 +2312,6 @@ export const AdminDashboard = () => {
       </BottomSheet>;
   };
 
-  // ─── MODAL: TENANT GUIDELINES ─────────────────────────────────────────────
-  const renderTenantGuidelines = () => <BottomSheet open={activeModal === 'tenant-guidelines'} onClose={closeModal} title="Tenant Guidelines">
-      <div className="p-5 space-y-4">
-        {/* Intro */}
-        <div className="rounded-2xl p-4" style={{
-        background: C.heroGrad,
-        border: `1px solid ${C.goldBorder}`,
-        transition: 'background 0.4s'
-      }}>
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl" style={{
-            background: 'rgba(212,175,106,0.15)',
-            color: C.gold
-          }}>
-              <BookOpen size={18} />
-            </div>
-            <div>
-              <p className="text-sm font-semibold" style={{
-              color: C.espresso,
-              fontFamily: SERIF,
-              transition: 'color 0.4s'
-            }}>Resident Handbook</p>
-              <p className="text-[11px]" style={{
-              color: C.sienna,
-              fontFamily: SANS
-            }}>Skyline Heights Group · Updated Oct 2023</p>
-            </div>
-          </div>
-          <p className="text-xs mt-3 leading-relaxed" style={{
-          color: C.umber,
-          fontFamily: SANS,
-          transition: 'color 0.4s'
-        }}>
-            These guidelines apply to all residents across our properties. Admins may share individual sections with tenants directly.
-          </p>
-        </div>
-
-        {/* Guideline Sections (Accordion) */}
-        <div className="space-y-2.5">
-          {TENANT_GUIDELINES.map(section => <div key={section.id} className="rounded-2xl overflow-hidden" style={cardStyle}>
-              <button onClick={() => setExpandedGuideline(expandedGuideline === section.id ? null : section.id)} className="w-full flex items-center justify-between px-4 py-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl" style={{
-                background: C.goldBg,
-                color: C.gold
-              }}>{section.icon}</div>
-                  <p className="text-sm font-semibold" style={{
-                color: C.espresso,
-                fontFamily: SERIF,
-                transition: 'color 0.4s'
-              }}>{section.title}</p>
-                </div>
-                <motion.div animate={{
-              rotate: expandedGuideline === section.id ? 180 : 0
-            }} transition={{
-              duration: 0.2
-            }}>
-                  <ChevronDown size={14} style={{
-                color: C.sienna
-              }} />
-                </motion.div>
-              </button>
-              <AnimatePresence>
-                {expandedGuideline === section.id && <motion.div initial={{
-              height: 0,
-              opacity: 0
-            }} animate={{
-              height: 'auto',
-              opacity: 1
-            }} exit={{
-              height: 0,
-              opacity: 0
-            }} transition={{
-              duration: 0.22
-            }} style={{
-              overflow: 'hidden',
-              borderTop: `1px solid ${C.borderLight}`
-            }}>
-                    <ul className="px-4 py-3 space-y-2.5">
-                      {section.items.map(item => <li key={item.id} className="flex items-start gap-2.5">
-                          <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{
-                    background: C.gold
-                  }} />
-                          <p className="text-xs leading-relaxed" style={{
-                    color: C.umber,
-                    fontFamily: SANS,
-                    transition: 'color 0.4s'
-                  }}>{item.text}</p>
-                        </li>)}
-                    </ul>
-                  </motion.div>}
-              </AnimatePresence>
-            </div>)}
-        </div>
-
-        {/* Share Button */}
-        <GoldBtn className="w-full py-3.5 flex items-center justify-center gap-2">
-          <Send size={14} /><span>Share with All Tenants</span>
-        </GoldBtn>
-      </div>
-    </BottomSheet>;
 
   // ─── MODAL: TEAM DETAIL ───────────────────────────────────────────────────
   const renderTeamDetail = () => {
@@ -3022,275 +2793,8 @@ export const AdminDashboard = () => {
       </BottomSheet>;
   };
 
-  // ─── MODAL: NOTIFICATIONS ─────────────────────────────────────────────────
-  const renderNotificationsModal = () => {
-    const notifColors: Record<AdminNotification['type'], {
-      color: string;
-      bg: string;
-      icon: React.ReactNode;
-    }> = {
-      alert: {
-        color: C.roseText,
-        bg: C.roseBg,
-        icon: <AlertCircle size={14} />
-      },
-      payment: {
-        color: C.emeraldText,
-        bg: C.emeraldBg,
-        icon: <CreditCard size={14} />
-      },
-      maintenance: {
-        color: C.amberText,
-        bg: C.amberBg,
-        icon: <Wrench size={14} />
-      },
-      team: {
-        color: C.violetText,
-        bg: C.violetBg,
-        icon: <Users size={14} />
-      },
-      tenant: {
-        color: C.skyText,
-        bg: C.skyBg,
-        icon: <UserCheck size={14} />
-      }
-    };
-    return <BottomSheet open={activeModal === 'notifications'} onClose={closeModal} title="Notifications">
-        <div className="p-5 space-y-3">
-          {ADMIN_NOTIFICATIONS.map(notif => {
-          const nc = notifColors[notif.type];
-          return <div key={notif.id} className="rounded-2xl p-4" style={notif.read ? cardStyle : {
-            background: C.goldBg,
-            border: `1px solid ${C.goldBorder}`,
-            transition: 'background 0.4s'
-          }}>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl flex-shrink-0" style={{
-                background: nc.bg,
-                color: nc.color
-              }}>{nc.icon}</div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-semibold leading-snug" style={{
-                    color: C.espresso,
-                    fontFamily: SANS,
-                    transition: 'color 0.4s'
-                  }}>{notif.title}</p>
-                      {!notif.read && <span className="w-2 h-2 rounded-full flex-shrink-0 mt-1.5" style={{
-                    background: C.gold
-                  }} />}
-                    </div>
-                    <p className="text-[11px] mt-1 leading-relaxed" style={{
-                  color: C.sienna,
-                  fontFamily: SANS
-                }}>{notif.description}</p>
-                    <p className="text-[10px] mt-1.5 font-medium" style={{
-                  color: C.sienna,
-                  opacity: 0.6,
-                  fontFamily: SANS
-                }}>{notif.time}</p>
-                  </div>
-                </div>
-              </div>;
-        })}
-        </div>
-      </BottomSheet>;
-  };
 
-  // ─── MODAL: FILTERS ───────────────────────────────────────────────────────
-  const renderFiltersModal = () => <BottomSheet open={activeModal === 'filters'} onClose={closeModal} title="Filter & Sort">
-      <div className="p-5 space-y-5">
-        {activeTab === 'tenants' && <div>
-            <p className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-3" style={{
-          color: C.sienna,
-          fontFamily: SANS
-        }}>Tenant Status</p>
-            <div className="flex flex-wrap gap-2">
-              {['All', 'Current', 'Late', 'Delinquent', 'Vacating'].map(s => <button key={s} onClick={() => setFilterStatus(s)} className="px-4 py-2 rounded-full text-xs font-semibold" style={filterStatus === s ? {
-            background: goldGrad,
-            color: '#FAF7F2',
-            fontFamily: SANS
-          } : {
-            background: C.card,
-            color: C.umber,
-            border: `1px solid ${C.border}`,
-            fontFamily: SANS,
-            transition: 'background 0.4s'
-          }}>{s}</button>)}
-            </div>
-            <div className="mt-5">
-              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-3" style={{
-            color: C.sienna,
-            fontFamily: SANS
-          }}>Property</p>
-              <div className="flex flex-wrap gap-2">
-                {['All', ...Array.from(new Set(TENANTS.map(t => t.property)))].map(prop => <button key={prop} onClick={() => setFilterProperty(prop)} className="px-4 py-2 rounded-full text-xs font-semibold" style={filterProperty === prop ? {
-              background: goldGrad,
-              color: '#FAF7F2',
-              fontFamily: SANS
-            } : {
-              background: C.card,
-              color: C.umber,
-              border: `1px solid ${C.border}`,
-              fontFamily: SANS,
-              transition: 'background 0.4s'
-            }}>{prop === 'All' ? 'All Properties' : prop}</button>)}
-              </div>
-            </div>
-          </div>}
-        {activeTab === 'maintenance' && <div className="space-y-5">
-            <div>
-              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-3" style={{
-            color: C.sienna,
-            fontFamily: SANS
-          }}>Request Status</p>
-              <div className="flex flex-wrap gap-2">
-                {['All', 'Open', 'In Progress', 'Escalated', 'Resolved'].map(s => <button key={s} onClick={() => setFilterStatus(s)} className="px-4 py-2 rounded-full text-xs font-semibold" style={filterStatus === s ? {
-              background: goldGrad,
-              color: '#FAF7F2',
-              fontFamily: SANS
-            } : {
-              background: C.card,
-              color: C.umber,
-              border: `1px solid ${C.border}`,
-              fontFamily: SANS,
-              transition: 'background 0.4s'
-            }}>{s}</button>)}
-              </div>
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-3" style={{
-            color: C.sienna,
-            fontFamily: SANS
-          }}>Priority</p>
-              <div className="flex flex-wrap gap-2">
-                {['All', 'High', 'Medium', 'Low'].map(p => <button key={p} onClick={() => setFilterPriority(p)} className="px-4 py-2 rounded-full text-xs font-semibold" style={filterPriority === p ? {
-              background: goldGrad,
-              color: '#FAF7F2',
-              fontFamily: SANS
-            } : {
-              background: C.card,
-              color: C.umber,
-              border: `1px solid ${C.border}`,
-              fontFamily: SANS,
-              transition: 'background 0.4s'
-            }}>{p}</button>)}
-              </div>
-            </div>
-          </div>}
-        <GoldBtn onClick={closeModal} className="w-full py-3.5 flex items-center justify-center gap-2">
-          <span>Apply Filters</span>
-        </GoldBtn>
-        <button onClick={() => {
-        setFilterStatus('All');
-        setFilterPriority('All');
-        setFilterProperty('All');
-        closeModal();
-      }} className="w-full py-3 rounded-xl text-sm font-medium" style={{
-        background: C.elevated,
-        color: C.umber,
-        border: `1px solid ${C.border}`,
-        fontFamily: SANS,
-        transition: 'color 0.4s'
-      }}>
-          Clear All
-        </button>
-      </div>
-    </BottomSheet>;
 
-  // ─── MODAL: PROPERTY BREAKDOWN ────────────────────────────────────────────
-  const renderPropertyBreakdown = () => <BottomSheet open={activeModal === 'property-breakdown'} onClose={closeModal} title="Portfolio Breakdown">
-      <div className="p-5 space-y-4">
-        <div className="grid grid-cols-2 gap-2.5">
-          {[{
-          id: 'pb-s1',
-          label: 'Properties',
-          value: `${PROPERTY_BREAKDOWN.length}`,
-          color: C.gold,
-          bg: C.goldBg,
-          border: C.goldBorder
-        }, {
-          id: 'pb-s2',
-          label: 'Total Units',
-          value: `${PROPERTY_BREAKDOWN.reduce((a, p) => a + p.units, 0)}`,
-          color: C.skyText,
-          bg: C.skyBg,
-          border: C.skyBorder
-        }, {
-          id: 'pb-s3',
-          label: 'Occupancy',
-          value: '94.8%',
-          color: C.emeraldText,
-          bg: C.emeraldBg,
-          border: C.emeraldBorder
-        }, {
-          id: 'pb-s4',
-          label: 'Total Tenants',
-          value: `${TENANTS.length}`,
-          color: C.violetText,
-          bg: C.violetBg,
-          border: C.violetBorder
-        }].map(s => <div key={s.id} className="rounded-2xl p-3.5 border" style={{
-          background: s.bg,
-          borderColor: s.border,
-          transition: 'background 0.4s'
-        }}>
-              <p className="text-xl font-bold leading-none" style={{
-            fontFamily: NUM,
-            color: s.color
-          }}>{s.value}</p>
-              <p className="text-[10px] font-semibold mt-1" style={{
-            color: s.color,
-            fontFamily: SANS,
-            opacity: 0.8
-          }}>{s.label}</p>
-            </div>)}
-        </div>
-        <Divider color={C.border} />
-        <div className="space-y-3">
-          {PROPERTY_BREAKDOWN.map((prop, i) => {
-          const occupancyPct = Math.round(prop.occupied / prop.units * 100);
-          return <motion.div key={prop.id} custom={i} variants={fadeUp} initial="hidden" animate="visible" className="rounded-2xl p-4" style={cardStyle}>
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <p className="text-sm font-semibold" style={{
-                  color: C.espresso,
-                  fontFamily: SERIF,
-                  transition: 'color 0.4s'
-                }}>{prop.name}</p>
-                    <p className="text-xs" style={{
-                  color: C.sienna,
-                  fontFamily: SANS
-                }}>{prop.occupied}/{prop.units} occupied</p>
-                  </div>
-                  <p className="text-sm font-bold" style={{
-                color: C.gold,
-                fontFamily: NUM
-              }}>{prop.revenue}</p>
-                </div>
-                <div className="h-1.5 rounded-full overflow-hidden" style={{
-              background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)'
-            }}>
-                  <motion.div className="h-full rounded-full" initial={{
-                width: 0
-              }} animate={{
-                width: `${occupancyPct}%`
-              }} transition={{
-                duration: 0.7,
-                ease: [0.22, 1, 0.36, 1]
-              }} style={{
-                background: occupancyPct >= 90 ? C.emeraldText : C.amberText
-              }} />
-                </div>
-                <p className="text-[10px] mt-1.5 text-right" style={{
-              color: C.sienna,
-              fontFamily: NUM
-            }}>{occupancyPct}% occupied</p>
-              </motion.div>;
-        })}
-        </div>
-      </div>
-    </BottomSheet>;
 
   // ─── MODAL: ADD TENANT ────────────────────────────────────────────────────
   const renderAddTenant = () => <BottomSheet open={activeModal === 'add-tenant'} onClose={closeModal} title="Add New Tenant">
@@ -3944,16 +3448,25 @@ export const AdminDashboard = () => {
 
       {/* Modals */}
       {renderTenantDetail()}
-      {renderTenantLease()}
+      <TenantLeaseModal open={activeModal === 'tenant-lease'} />
       {renderTenantPayments()}
       {renderTenantCommunication()}
-      {renderTenantGuidelines()}
+      <TenantGuidelinesModal open={activeModal === 'tenant-guidelines'} />
       {renderTeamDetail()}
       {renderMaintenanceDetail()}
       {renderAssignRequest()}
-      {renderNotificationsModal()}
-      {renderFiltersModal()}
-      {renderPropertyBreakdown()}
+      <NotificationsModal open={activeModal === 'notifications'} />
+      <FiltersModal
+        open={activeModal === 'filters'}
+        activeTab={activeTab}
+        filterStatus={filterStatus}
+        setFilterStatus={setFilterStatus}
+        filterPriority={filterPriority}
+        setFilterPriority={setFilterPriority}
+        filterProperty={filterProperty}
+        setFilterProperty={setFilterProperty}
+      />
+      <PropertyBreakdownModal open={activeModal === 'property-breakdown'} />
       {renderAddTenant()}
       {renderAddTeam()}
       {renderMessageTeam()}
