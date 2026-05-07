@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { AppContext, type AppContextValue } from '../../contexts/AppContext';
 import { Building2, Users, Wrench, ChevronRight, Bell, Search, TrendingUp, AlertCircle, CheckCircle2, Clock, User, Phone, Mail, MapPin, Star, Shield, Filter, Plus, X, Home, BarChart3, Settings, LogOut, Activity, Calendar, CreditCard, Menu, Eye, MessageSquare, FileText, Moon, Sun, Zap, Droplets, Package, Camera, Edit2, Ban, RefreshCw, ArrowUpRight, ArrowDownRight, Hash, Key, UserCheck, DollarSign, FileSignature, Gavel, Info, Send, ChevronDown, BookOpen, AlertTriangle, ReceiptText, Handshake, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
@@ -842,18 +843,18 @@ export const AdminDashboard = () => {
     boxShadow: C.cardShadow,
     transition: 'background 0.4s, border-color 0.4s, box-shadow 0.4s'
   };
-  const openModal = (modal: AdminModal) => {
+  const openModal = useCallback((modal: AdminModal | string | null) => {
     setIsMenuOpen(false);
-    setActiveModal(modal);
-  };
-  const closeModal = () => {
+    setActiveModal(modal as AdminModal);
+  }, []);
+  const closeModal = useCallback(() => {
     setActiveModal(null);
     setSelectedTenant(null);
     setSelectedTeamMember(null);
     setSelectedRequest(null);
     setRequestAssigned(false);
     setAssignedTechName('');
-  };
+  }, []);
   const tenantStatusStyle = (status: Tenant['status']) => {
     if (status === 'Current') return {
       bg: C.emeraldBg,
@@ -4094,7 +4095,22 @@ export const AdminDashboard = () => {
   }];
 
   // ─── MAIN RENDER ──────────────────────────────────────────────────────────
-  return <motion.div className="flex flex-col min-h-screen max-w-md mx-auto relative overflow-hidden" animate={{
+  // Action 05: provide cross-cutting state to extracted screens/modals.
+  // Memoized so consumers only re-render when shared state changes.
+  const appContextValue = useMemo<AppContextValue>(
+    () => ({
+      isDark,
+      setIsDark,
+      C,
+      displayName: 'Sarah Jenkins',
+      openModal,
+      closeModal,
+    }),
+    [isDark, C, openModal, closeModal]
+  );
+
+  return <AppContext.Provider value={appContextValue}>
+    <motion.div className="flex flex-col min-h-screen max-w-md mx-auto relative overflow-hidden" animate={{
     background: C.bg
   }} transition={{
     duration: 0.45,
@@ -4393,5 +4409,6 @@ export const AdminDashboard = () => {
         }} />}
           </motion.button>)}
       </motion.nav>
-    </motion.div>;
+    </motion.div>
+  </AppContext.Provider>;
 };
